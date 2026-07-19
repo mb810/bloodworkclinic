@@ -120,7 +120,7 @@
           <article class="test-card featured-test">
             <div class="test-topline">
               <span class="test-tag">Women’s Health</span>
-             <span class="test-price">£295</span>
+              <span class="test-price">£295</span>
             </div>
 
             <h3>Advanced Female Health Check</h3>
@@ -317,7 +317,7 @@
           <article class="test-card">
             <div class="test-topline">
               <span class="test-tag">Hormones</span>
-              <span class="test-price">£295</span>
+              <span class="test-price">£274</span>
             </div>
 
             <h3>Menopause Hormone Profile</h3>
@@ -364,14 +364,16 @@
 
           <article class="test-card">
             <div class="test-topline">
-              <span class="test-tag">Hair Health</span>
+              <span class="test-tag">Men & Women</span>
               <span class="test-price">£495</span>
             </div>
 
-           <h3>Hair Loss & Hair Health Panel</h3>
+            <h3>Hair Loss & Hair Health Panel</h3>
+
             <p>
-              A comprehensive panel designed to identify underlying factors that may affect
-              hair health, including hormones, nutrients, inflammation and autoimmune markers.
+              A comprehensive panel for both men and women, designed to identify underlying
+              factors that may affect hair health, including hormones, nutrients, inflammation
+              and autoimmune markers.
             </p>
 
             <ul class="test-highlights">
@@ -455,12 +457,11 @@
         </div>
 
         <p class="test-note">
-          <p class="test-note">
-  *The number of biomarkers reported may vary depending on factors such as sample quality,
-  sample age and the time the sample is received by the laboratory. Doctor reports may be
-  available for an additional fee unless included with selected panels. Prices and availability
-  may be subject to change.
-</p>
+          *The number of biomarkers reported may vary depending on factors such as sample quality,
+          sample age and the time the sample is received by the laboratory. Doctor reports may be
+          available for an additional fee unless included with selected panels. Prices and availability
+          may be subject to change.
+        </p>
       </div>
     </section>
 
@@ -534,38 +535,52 @@
           </p>
         </div>
 
-        <form class="enquiry-form">
+        <form
+          name="bloodwork-enquiry"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action="/success.html"
+          class="enquiry-form"
+        >
+          <input type="hidden" name="form-name" value="bloodwork-enquiry">
+
+          <p class="hidden">
+            <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
+          </p>
+
           <div class="form-row">
             <label for="name">Name</label>
-            <input id="name" type="text" placeholder="Your name" />
+            <input id="name" name="name" type="text" placeholder="Your name" required>
           </div>
 
           <div class="form-row">
             <label for="email">Email</label>
-            <input id="email" type="email" placeholder="you@example.com" />
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
           </div>
 
           <div class="form-row">
             <label for="phone">Phone</label>
-            <input id="phone" type="tel" placeholder="Your phone number" />
+            <input id="phone" name="phone" type="tel" placeholder="Your phone number">
           </div>
 
           <div class="form-row">
             <label for="interest">What are you interested in?</label>
-            <select id="interest">
-              <option>General blood testing</option>
-              <option>Advanced female health check</option>
-              <option>Advanced male health check</option>
-              <option>Menopause hormones</option>
-              <option>Hair loss panel</option>
-              <option>Other blood test</option>
-              <option>Not sure yet</option>
+            <select id="interest" name="interest" required>
+              <option value="">Please select</option>
+              <option value="General blood testing">General blood testing</option>
+              <option value="Advanced female health check">Advanced female health check</option>
+              <option value="Advanced male health check">Advanced male health check</option>
+              <option value="Menopause hormone profile">Menopause hormone profile</option>
+              <option value="Hair loss and hair health panel">Hair loss and hair health panel</option>
+              <option value="Other blood test">Other blood test</option>
+              <option value="Not sure yet">Not sure yet</option>
             </select>
           </div>
 
           <div class="form-row">
             <label for="message">Message</label>
-            <textarea id="message" rows="5" placeholder="Tell us briefly what you’re looking for..."></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us briefly what you’re looking for..." required></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary form-button">Send Enquiry</button>
@@ -591,4 +606,3 @@
   </footer>
 </body>
 </html>
-

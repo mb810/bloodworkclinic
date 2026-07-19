@@ -834,6 +834,16 @@ textarea {
   }
 
   .diviti-credit-logo {
-    width: 132px;
-  }
+  width: 132px;
+}
+
+.hidden {
+  display: none;
+}
+
+.success-hero {
+  min-height: calc(100vh - 82px);
+  display: flex;
+  align-items: center;
+}
 }
