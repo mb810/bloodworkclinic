@@ -827,14 +827,15 @@ textarea {
     flex-direction: column;
   }
 
-  .site-credit {
+    .site-credit {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
   }
 
   .diviti-credit-logo {
-  width: 132px;
+    width: 132px;
+  }
 }
 
 .hidden {
@@ -845,5 +846,4 @@ textarea {
   min-height: calc(100vh - 82px);
   display: flex;
   align-items: center;
-}
 }
